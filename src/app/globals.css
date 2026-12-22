@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@keyframes home-reveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .home-reveal-in {
+    animation: home-reveal 620ms cubic-bezier(.2, .7, .25, 1);
+  }
+}
+
+:root {
+  --paper: #faf8f4;
+  --paper-alt: #f2eee6;
+  --paper-hero: #f7f1e8;
+  --ink: #181818;
+  --ink-muted: #646464;
+  --navy: #0f2744;
+  --navy-deep: #081526;
+  --ib-accent: #14532d;
+  --gold: #b45309;
+  --gold-soft: #d4a359;
+  --hairline: rgba(15, 39, 68, 0.11);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  }
+
+  body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+  }
+
+  /* 锚点跳转时避开吸顶导航 */
+  [id] {
+    scroll-margin-top: 84px;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-serif {
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia,
+      serif;
+  }
+}
+
+/* 文章正文：长链接/长英文单词在手机上自动换行，避免撑出横向滚动 */
+.prose-editorial {
+  overflow-wrap: anywhere;
+}
+
+.editorial-hero-bg {
+  background-color: #f7f2ea;
+  background-image:
+    radial-gradient(at 88% 12%, rgba(20, 83, 45, 0.08) 0px, transparent 52%),
+    radial-gradient(at 12% 88%, rgba(180, 83, 9, 0.07) 0px, transparent 48%),
+    linear-gradient(135deg, #fbf8f3 0%, #f4ede2 100%);
+}
+
+.editorial-grid-pattern {
+  background-image: linear-gradient(
+      to right,
+      rgba(15, 39, 68, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(15, 39, 68, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.navy-luxury-bg {
+  background-color: #0b1c33;
+  background-image:
+    radial-gradient(at 85% 15%, rgba(20, 83, 45, 0.25) 0px, transparent 50%),
+    radial-gradient(at 10% 90%, rgba(212, 163, 89, 0.14) 0px, transparent 45%);
+}

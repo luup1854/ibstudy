@@ -1,0 +1,19 @@
+node_modules
+.next
+.next-dev
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+public/uploads/*
+!public/uploads/.gitkeep
+.env.local
+
+# 环境变量（含密钥，禁止提交）
+.env
+.env*.local
+!.env.example
+
+# 构建缓存
+tsconfig.tsbuildinfo
+*.log
