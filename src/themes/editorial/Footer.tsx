@@ -107,14 +107,7 @@ export function EditorialFooter({ compact = false }: { compact?: boolean }) {
           className={`flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[#FAF8F4]/75 ${compact ? "text-sm" : "mt-10 sm:mt-12 pt-6 border-t border-white/10 text-xs"}`}
         >
           <div className="break-words">
-            © {new Date().getFullYear()} {siteConfig.brand.fullName}（
-            {siteConfig.brand.shortName}）·{" "}
-            <a
-              href={siteConfig.brand.mainSiteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-amber-300/90 hover:underline"
-            ></a>
+            © {new Date().getFullYear()} {siteConfig.brand.fullName}
           </div>
           <div>{siteConfig.site.icpNumber}</div>
         </div>
