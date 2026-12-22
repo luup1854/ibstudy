@@ -14,12 +14,12 @@ export function EditorialFooter({ compact = false }: { compact?: boolean }) {
             {/* 第 1 列：统一品牌实体信息 */}
             <div className="sm:col-span-2 md:col-span-5 space-y-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/15 p-1.5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-white/20">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={siteConfig.brand.logo}
                     alt={siteConfig.brand.shortName}
-                    className="h-full w-full object-contain brightness-110"
+                    className="h-full w-full object-contain"
                   />
                 </div>
                 <div>

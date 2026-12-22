@@ -64,7 +64,7 @@ export const siteConfig = {
     creditCode: "91440300MA5DJ3F64T",
     hqAddress: "深圳市南山区粤海街道科发路大冲国际中心 18 层 B2C1 号",
     foundingYear: "2012",
-    logo: "/logo.png",
+    logo: "/company-logo.jpg",
   },
   campuses: [
     {

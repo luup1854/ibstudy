@@ -22,7 +22,7 @@ export function EditorialHeader() {
         <Link href="/" onClick={() => setMobileOpen(false)} className="flex min-w-0 items-center gap-2.5 sm:gap-3 group">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/company-logo.jpg"
+            src={siteConfig.brand.logo}
             alt={siteConfig.brand.shortName}
             className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full object-contain"
           />
