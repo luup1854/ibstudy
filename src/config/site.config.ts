@@ -41,7 +41,7 @@ export const siteConfig = {
       "深圳国际课程补习",
       "瀚海国际教育",
     ],
-    icpNumber: "粤ICP备16092524号",
+    icpNumber: "粤ICP备********号",
     accentColor: "#14532D",
     navyColor: "#0F2744",
     goldColor: "#B45309",
