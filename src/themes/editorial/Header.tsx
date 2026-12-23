@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { label: "首页", href: "/" },
   { label: "IB 六大学科", href: "/#ib-system" },
   { label: "核心服务", href: "/#services" },
-  { label: "文章与备考观察", href: "/articles" },
+  { label: "文章", href: "/articles" },
   { label: "关于瀚海", href: "/about" },
 ];
 
@@ -19,7 +19,11 @@ export function EditorialHeader() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#0F2744]/10 bg-[#FAF8F4]/92 backdrop-blur-md">
       <div className="mx-auto flex h-[60px] sm:h-[68px] max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-        <Link href="/" onClick={() => setMobileOpen(false)} className="flex min-w-0 items-center gap-2.5 sm:gap-3 group">
+        <Link
+          href="/"
+          onClick={() => setMobileOpen(false)}
+          className="flex min-w-0 items-center gap-2.5 sm:gap-3 group"
+        >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={siteConfig.brand.logo}
@@ -74,7 +78,11 @@ export function EditorialHeader() {
             aria-expanded={mobileOpen}
             className="rounded-md p-2.5 text-[#0F2744] hover:bg-[#F2EEE6]"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
           </button>
         </div>
       </div>
