@@ -2,11 +2,16 @@ import React from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowRightLeft,
   BookOpen,
   CheckCircle2,
+  Compass,
+  FilePenLine,
+  Layers,
   MapPin,
   Phone,
   ShieldCheck,
+  Target,
   XCircle,
 } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
@@ -41,7 +46,7 @@ export function EditorialHomePage({
 }) {
   const faqJsonLd = buildFaqPageJsonLd(
     siteConfig.site.url.replace(/\/$/, ""),
-    siteConfig.faqs
+    siteConfig.faqs,
   );
 
   const featuredServices = siteConfig.services.filter((s) => s.featured);
@@ -111,9 +116,15 @@ export function EditorialHomePage({
             </div>
 
             {/* 底部四列现代无衬线大字数据条 */}
-            <div data-reveal className="mt-10 md:mt-14 grid grid-cols-2 md:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-[#0F2744]/10 bg-[#0F2744]/10 shadow-xs">
+            <div
+              data-reveal
+              className="mt-10 md:mt-14 grid grid-cols-2 md:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-[#0F2744]/10 bg-[#0F2744]/10 shadow-xs"
+            >
               {HERO_STATS.map((stat) => (
-                <div key={stat.label} className="bg-white px-4 py-5 sm:px-7 sm:py-6">
+                <div
+                  key={stat.label}
+                  className="bg-white px-4 py-5 sm:px-7 sm:py-6"
+                >
                   <div className="flex items-baseline gap-1 font-sans">
                     <span className="text-3xl sm:text-[44px] font-extrabold tracking-tight text-[#0F2744] tabular-nums">
                       {stat.num}
@@ -132,8 +143,14 @@ export function EditorialHomePage({
         </section>
 
         {/* 2. IBDP 六大学科组（清爽大气 3×2 大字布局，无杂乱嵌套） */}
-        <section id="ib-system" className="mx-auto max-w-6xl px-4 sm:px-6 py-14 md:py-20">
-          <div data-reveal className="mb-8 md:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <section
+          id="ib-system"
+          className="mx-auto max-w-6xl px-4 sm:px-6 py-14 md:py-20"
+        >
+          <div
+            data-reveal
+            className="mb-8 md:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4"
+          >
             <div>
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#14532D]">
                 IBDP 6 Subject Groups
@@ -142,12 +159,11 @@ export function EditorialHomePage({
                 IBDP 六大学科组全覆盖
               </h2>
             </div>
-            <p className="text-base text-[#555555] max-w-md">
-              标准 3 门 HL + 3 门 SL 组合，结合目标专业精准规划
-            </p>
           </div>
 
-          <div data-reveal><IbCurriculumExplorer /></div>
+          <div data-reveal>
+            <IbCurriculumExplorer />
+          </div>
         </section>
 
         {/* 3. 核心办学理念大字横幅（对标 hhgjjy 醒目大字视觉呼吸感） */}
@@ -157,90 +173,195 @@ export function EditorialHomePage({
               Academic & Admission Dual Planning
             </div>
             <p className="font-serif text-2xl sm:text-4xl font-bold leading-snug text-white">
-              “入学先测评，按校内进度分层同步，让每一步 IB 学习都服务于升学目标。”
+              “入学先测评，按校内进度分层同步，让每一步 IB
+              学习都服务于升学目标。”
             </p>
           </div>
         </section>
 
-        {/* 4. 瀚海 IB 五大核心辅导模块（精简文案 + 大字体 2+3 对称 Bento） */}
+        {/* 4. 瀚海 IB 五大核心辅导模块（深蓝旗舰 + 翡翠学术 + 三列精致索引卡片） */}
         <section
           id="services"
-          className="border-b border-[#0F2744]/10 bg-[#F3EFE7]/75 py-14 md:py-20"
+          className="border-b border-[#0F2744]/10 bg-[#F3EFE7]/80 py-14 md:py-20"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div data-reveal className="mb-8 md:mb-12">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#14532D]">
-                Core Services
-              </span>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-bold text-[#0F2744]">
-                五大核心辅导模块
-              </h2>
+            <div
+              data-reveal
+              className="mb-8 md:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4"
+            >
+              <div>
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#14532D]">
+                  Core Services
+                </span>
+                <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-bold text-[#0F2744]">
+                  五大核心辅导模块
+                </h2>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-6 gap-6">
-              {featuredServices.map((service) => (
-                <div
-                  key={service.id}
-                  data-reveal
-                  className="lg:col-span-3 flex flex-col justify-between rounded-2xl border border-[#0F2744]/12 bg-white p-6 sm:p-8 shadow-xs"
-                >
-                  <div>
-                    <span className="inline-block rounded-full bg-[#14532D]/10 px-3.5 py-1 text-xs font-bold text-[#14532D]">
-                      {service.badge}
+              {featuredServices.map((service, idx) => {
+                const isPrimary = idx === 0;
+                const Icon = isPrimary ? Layers : FilePenLine;
+                const numLabel = `0${idx + 1}`;
+
+                return (
+                  <div
+                    key={service.id}
+                    data-reveal
+                    className={
+                      isPrimary
+                        ? "group relative lg:col-span-3 flex flex-col justify-between overflow-hidden rounded-2xl border border-[#0F2744] bg-linear-to-br from-[#0F2744] via-[#133156] to-[#0B1E36] p-6 sm:p-8 text-white shadow-[0_22px_48px_-22px_rgba(15,39,68,0.55)] transition-transform duration-300 hover:-translate-y-1"
+                        : "group relative lg:col-span-3 flex flex-col justify-between overflow-hidden rounded-2xl border border-[#0F2744]/12 bg-white p-6 sm:p-8 shadow-[0_16px_40px_-24px_rgba(15,39,68,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-[#14532D]/35"
+                    }
+                  >
+                    {/* 顶部装饰条 */}
+                    <div
+                      aria-hidden="true"
+                      className={
+                        isPrimary
+                          ? "absolute inset-x-0 top-0 h-1 bg-linear-to-r from-[#E4CD9C] via-[#D4AF6A] to-emerald-400"
+                          : "absolute inset-x-0 top-0 h-1 bg-linear-to-r from-[#14532D] via-[#1F6F43] to-[#B45309]"
+                      }
+                    />
+
+                    {/* 右上角编排序号水印 */}
+                    <span
+                      aria-hidden="true"
+                      className={
+                        isPrimary
+                          ? "pointer-events-none absolute right-6 top-5 font-serif text-5xl font-bold tracking-tight text-white/[0.08] select-none"
+                          : "pointer-events-none absolute right-6 top-5 font-serif text-5xl font-bold tracking-tight text-[#0F2744]/[0.06] select-none"
+                      }
+                    >
+                      {numLabel}
                     </span>
-                    <h3 className="mt-4 font-serif text-2xl font-bold text-[#0F2744]">
-                      {service.title}
-                    </h3>
-                    <p className="mt-3 text-[15.5px] leading-relaxed text-[#4A4A4A]">
-                      {service.desc}
-                    </p>
-                  </div>
 
-                  <ul className="mt-6 space-y-3 border-t border-[#0F2744]/10 pt-5">
-                    {service.points.map((pt) => (
-                      <li
-                        key={pt}
-                        className="flex items-start gap-2.5 text-[15px] font-medium text-[#181818]"
+                    <div>
+                      <div className="flex items-center gap-3">
+                        <div
+                          className={
+                            isPrimary
+                              ? "flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#E4CD9C] ring-1 ring-white/15"
+                              : "flex h-10 w-10 items-center justify-center rounded-xl bg-[#14532D]/10 text-[#14532D] ring-1 ring-[#14532D]/15"
+                          }
+                        >
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <span
+                          className={
+                            isPrimary
+                              ? "inline-block rounded-full bg-[#E4CD9C]/15 px-3.5 py-1 text-xs font-bold tracking-wide text-[#E4CD9C] ring-1 ring-[#E4CD9C]/30"
+                              : "inline-block rounded-full bg-[#14532D]/10 px-3.5 py-1 text-xs font-bold tracking-wide text-[#14532D]"
+                          }
+                        >
+                          {service.badge}
+                        </span>
+                      </div>
+
+                      <h3
+                        className={
+                          isPrimary
+                            ? "mt-5 font-serif text-2xl font-bold leading-snug text-white"
+                            : "mt-5 font-serif text-2xl font-bold leading-snug text-[#0F2744]"
+                        }
                       >
-                        <CheckCircle2 className="h-5 w-5 text-[#14532D] shrink-0 mt-0.5" />
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-
-              {secondaryServices.map((service) => (
-                <div
-                  key={service.id}
-                  data-reveal
-                  className="lg:col-span-2 flex flex-col justify-between rounded-2xl border border-[#0F2744]/12 bg-white p-6 sm:p-7"
-                >
-                  <div>
-                    <span className="inline-block rounded-full bg-[#0F2744]/8 px-3 py-1 text-xs font-bold text-[#0F2744]">
-                      {service.badge}
-                    </span>
-                    <h3 className="mt-4 font-serif text-xl font-bold text-[#0F2744]">
-                      {service.title}
-                    </h3>
-                    <p className="mt-2.5 text-[15px] leading-relaxed text-[#4A4A4A]">
-                      {service.desc}
-                    </p>
-                  </div>
-
-                  <ul className="mt-5 space-y-2.5 border-t border-[#0F2744]/10 pt-4">
-                    {service.points.map((pt) => (
-                      <li
-                        key={pt}
-                        className="flex items-start gap-2 text-sm font-medium text-[#242424]"
+                        {service.title}
+                      </h3>
+                      <p
+                        className={
+                          isPrimary
+                            ? "mt-3 text-[15px] leading-relaxed text-white/80"
+                            : "mt-3 text-[15px] leading-relaxed text-[#4A4A4A]"
+                        }
                       >
-                        <CheckCircle2 className="h-4 w-4 text-[#14532D] shrink-0 mt-0.5" />
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+                        {service.desc}
+                      </p>
+                    </div>
+
+                    <ul
+                      className={
+                        isPrimary
+                          ? "mt-6 space-y-3 rounded-xl border border-white/10 bg-white/[0.06] p-4 sm:p-5 backdrop-blur-xs"
+                          : "mt-6 space-y-3 rounded-xl border border-[#0F2744]/8 bg-[#FAF8F4] p-4 sm:p-5"
+                      }
+                    >
+                      {service.points.map((pt) => (
+                        <li
+                          key={pt}
+                          className={
+                            isPrimary
+                              ? "flex items-start gap-2.5 text-[14.5px] font-medium text-white/95"
+                              : "flex items-start gap-2.5 text-[14.5px] font-medium text-[#181818]"
+                          }
+                        >
+                          <CheckCircle2
+                            strokeWidth={2.2}
+                            className={
+                              isPrimary
+                                ? "h-5.5 w-5.5 text-[#E4CD9C] shrink-0 mt-0.5"
+                                : "h-5.5 w-5.5 text-[#14532D] shrink-0 mt-0.5"
+                            }
+                          />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+
+              {secondaryServices.map((service, idx) => {
+                const secondaryIcons = [Target, Compass, ArrowRightLeft];
+                const Icon = secondaryIcons[idx % secondaryIcons.length];
+                const numLabel = `0${idx + 3}`;
+
+                return (
+                  <div
+                    key={service.id}
+                    data-reveal
+                    className="group relative lg:col-span-2 flex flex-col justify-between overflow-hidden rounded-2xl border border-[#0F2744]/12 bg-white p-6 sm:p-7 shadow-[0_10px_28px_-20px_rgba(15,39,68,0.2)] transition-all duration-300 hover:-translate-y-1 hover:border-[#14532D]/35 hover:shadow-[0_18px_38px_-20px_rgba(15,39,68,0.26)]"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-2.5">
+                          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F2744]/[0.06] text-[#0F2744] transition-colors duration-300 group-hover:bg-[#14532D] group-hover:text-white">
+                            <Icon className="h-4.5 w-4.5" />
+                          </div>
+                          <span className="inline-block rounded-full bg-[#0F2744]/[0.06] px-3 py-1 text-xs font-bold text-[#0F2744]">
+                            {service.badge}
+                          </span>
+                        </div>
+                        <span className="font-serif text-lg font-bold text-[#0F2744]/25 tabular-nums group-hover:text-[#B45309]/70 transition-colors">
+                          {numLabel}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-5 font-serif text-xl font-bold leading-snug text-[#0F2744]">
+                        {service.title}
+                      </h3>
+                      <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#4A4A4A]">
+                        {service.desc}
+                      </p>
+                    </div>
+
+                    <ul className="mt-5 space-y-2.5 rounded-xl border border-[#0F2744]/7 bg-[#FAF8F4]/90 p-4">
+                      {service.points.map((pt) => (
+                        <li
+                          key={pt}
+                          className="flex items-start gap-2 text-sm font-medium text-[#242424]"
+                        >
+                          <CheckCircle2
+                            strokeWidth={2.2}
+                            className="h-5 w-5 text-[#14532D] shrink-0 mt-0.5"
+                          />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -248,7 +369,10 @@ export function EditorialHomePage({
         {/* 5. 为什么选择瀚海（通栏全景名师大合照 + 下方四列舒展基石 + 大字对比表，零上下留白） */}
         <section className="mx-auto max-w-6xl px-4 sm:px-6 py-14 md:py-20 space-y-10 md:space-y-14">
           <div className="space-y-8">
-            <div data-reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div
+              data-reveal
+              className="flex flex-col md:flex-row md:items-end justify-between gap-4"
+            >
               <div>
                 <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#B45309]">
                   Why Hanhai IB
@@ -257,13 +381,13 @@ export function EditorialHomePage({
                   名校理科师资带队 · 教学成果可量化
                 </h2>
               </div>
-              <p className="text-base text-[#555555] max-w-md">
-                精耕研教，聚力精进——中科大等理科硕博团队领衔教研
-              </p>
             </div>
 
             {/* 宽幅全景名师大合照：饱满大气、人物清晰、零上下空白 */}
-            <div data-reveal className="overflow-hidden rounded-2xl border border-[#0F2744]/12 bg-white shadow-[0_20px_50px_-22px_rgba(15,39,68,0.25)]">
+            <div
+              data-reveal
+              className="overflow-hidden rounded-2xl border border-[#0F2744]/12 bg-white shadow-[0_20px_50px_-22px_rgba(15,39,68,0.25)]"
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/ib/teaching-team-2026.jpg"
@@ -295,7 +419,10 @@ export function EditorialHomePage({
           </div>
 
           {/* 全宽大字对比表 */}
-          <div data-reveal className="rounded-2xl border border-[#0F2744]/12 bg-white shadow-xs overflow-hidden">
+          <div
+            data-reveal
+            className="rounded-2xl border border-[#0F2744]/12 bg-white shadow-xs overflow-hidden"
+          >
             <div className="bg-[#0F2744] px-5 py-4 sm:px-7 sm:py-5">
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-white">
                 常规大班补习 vs 瀚海 IB 分层双规划
@@ -306,18 +433,30 @@ export function EditorialHomePage({
             <div className="md:hidden divide-y divide-[#0F2744]/8">
               {siteConfig.comparisonRows.map((row) => (
                 <div key={row.dimension} className="px-5 py-5 space-y-3">
-                  <div className="font-bold text-[#0F2744]">{row.dimension}</div>
+                  <div className="font-bold text-[#0F2744]">
+                    {row.dimension}
+                  </div>
                   <div className="flex items-start gap-2.5 text-[14.5px] text-[#646464]">
-                    <XCircle className="h-5 w-5 text-gray-400 shrink-0 mt-0.5" />
+                    <XCircle
+                      strokeWidth={2.2}
+                      className="h-6 w-6 text-rose-600 fill-rose-50 shrink-0 mt-0.5"
+                    />
                     <span>
-                      <span className="block text-xs font-semibold text-[#8A8A8A]">常规大班补习</span>
+                      <span className="block text-xs font-semibold text-[#8A8A8A]">
+                        常规大班补习
+                      </span>
                       {row.traditional}
                     </span>
                   </div>
                   <div className="flex items-start gap-2.5 rounded-lg bg-[#14532D]/[0.05] p-3 text-[14.5px] font-medium text-[#181818]">
-                    <CheckCircle2 className="h-5 w-5 text-[#14532D] shrink-0 mt-0.5" />
+                    <CheckCircle2
+                      strokeWidth={2.2}
+                      className="h-6 w-6 text-[#14532D] shrink-0 mt-0.5"
+                    />
                     <span>
-                      <span className="block text-xs font-bold text-[#14532D]">瀚海 IB 分层体系</span>
+                      <span className="block text-xs font-bold text-[#14532D]">
+                        瀚海 IB 分层体系
+                      </span>
                       {row.hanhai}
                     </span>
                   </div>
@@ -347,14 +486,20 @@ export function EditorialHomePage({
                         {row.dimension}
                       </td>
                       <td className="px-7 py-5 text-[#646464]">
-                        <div className="flex items-start gap-2.5">
-                          <XCircle className="h-5 w-5 text-gray-400 shrink-0 mt-0.5" />
+                        <div className="flex items-start gap-3">
+                          <XCircle
+                            strokeWidth={2.2}
+                            className="h-6 w-6 text-rose-600 fill-rose-50 shrink-0 mt-0.5"
+                          />
                           <span>{row.traditional}</span>
                         </div>
                       </td>
                       <td className="px-7 py-5 font-medium text-[#181818] bg-[#14532D]/[0.04]">
-                        <div className="flex items-start gap-2.5">
-                          <CheckCircle2 className="h-5 w-5 text-[#14532D] shrink-0 mt-0.5" />
+                        <div className="flex items-start gap-3">
+                          <CheckCircle2
+                            strokeWidth={2.2}
+                            className="h-6 w-6 text-[#14532D] shrink-0 mt-0.5"
+                          />
                           <span>{row.hanhai}</span>
                         </div>
                       </td>
@@ -370,7 +515,10 @@ export function EditorialHomePage({
         {latestArticles.length > 0 ? (
           <section className="border-t border-[#0F2744]/10 bg-[#F3EFE7]/65 py-14 md:py-20">
             <div className="mx-auto max-w-6xl px-4 sm:px-6">
-              <div data-reveal className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div
+                data-reveal
+                className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4"
+              >
                 <div>
                   <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#14532D]">
                     IB Insights
@@ -390,7 +538,9 @@ export function EditorialHomePage({
 
               <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                 {latestArticles.map((art) => {
-                  const topic = siteConfig.topics.find((t) => t.slug === art.topicSlug);
+                  const topic = siteConfig.topics.find(
+                    (t) => t.slug === art.topicSlug,
+                  );
                   return (
                     <Link
                       key={art.id}
@@ -421,7 +571,11 @@ export function EditorialHomePage({
                       <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                         <div>
                           <div className="text-xs text-[#646464]">
-                            {new Date(art.publishedAt).toISOString().split("T")[0]}
+                            {
+                              new Date(art.publishedAt)
+                                .toISOString()
+                                .split("T")[0]
+                            }
                           </div>
                           <h3 className="mt-2 font-serif text-lg font-bold leading-snug text-[#0F2744] group-hover:text-[#14532D] line-clamp-2">
                             {art.title}
@@ -445,7 +599,10 @@ export function EditorialHomePage({
 
         {/* 7. 首页常见问题 FAQ（大字折叠手风琴） */}
         <section className="mx-auto max-w-6xl px-4 sm:px-6 py-14 md:py-20">
-          <div data-reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div
+            data-reveal
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start"
+          >
             <div className="lg:col-span-4 space-y-4 lg:sticky lg:top-24">
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#14532D]">
                 FAQ
@@ -474,9 +631,15 @@ export function EditorialHomePage({
         </section>
 
         {/* 8. 深港五大直营校区（2大+3小对称布局） */}
-        <section id="consult" className="navy-luxury-bg py-14 md:py-20 text-white">
+        <section
+          id="consult"
+          className="navy-luxury-bg py-14 md:py-20 text-white"
+        >
           <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
-            <div data-reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div
+              data-reveal
+              className="flex flex-col md:flex-row md:items-end justify-between gap-6"
+            >
               <div className="max-w-2xl space-y-3">
                 <span className="text-xs font-bold uppercase tracking-[0.2em] text-amber-300">
                   5 Direct Campuses
