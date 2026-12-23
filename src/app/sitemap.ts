@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site.config";
-import { prisma } from "@/lib/prisma";
+import { getPublishedArticles } from "@/lib/static-articles";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.site.url.replace(/\/$/, "");
   const now = new Date();
 
@@ -20,11 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ];
 
-  const articles = await prisma.article.findMany({
-    where: { status: "PUBLISHED" },
-    orderBy: { publishedAt: "desc" },
-    select: { slug: true, updatedAt: true },
-  });
+  const articles = getPublishedArticles();
 
   const articleRoutes: MetadataRoute.Sitemap = articles.map((a) => ({
     url: `${baseUrl}/articles/${a.slug}`,

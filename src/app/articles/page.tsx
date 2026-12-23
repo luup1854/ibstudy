@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpen } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
-import { prisma } from "@/lib/prisma";
+import { getPublishedArticles } from "@/lib/static-articles";
 import { EditorialHeader } from "@/themes/editorial/Header";
 import { EditorialFooter } from "@/themes/editorial/Footer";
-
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "IB 备考观察与选课指南文章",
@@ -14,11 +12,8 @@ export const metadata: Metadata = {
     "深圳瀚海国际教育 IB 教研团队原创文章：涵盖 IB 数学 AA/AI、物理化学、IA/EE/TOK 指导、选课转轨规划及深港国际校高分战绩。",
 };
 
-export default async function ArticlesPage() {
-  const articles = await prisma.article.findMany({
-    where: { status: "PUBLISHED" },
-    orderBy: { publishedAt: "desc" },
-  });
+export default function ArticlesPage() {
+  const articles = getPublishedArticles();
 
   const baseUrl = siteConfig.site.url.replace(/\/$/, "");
   const jsonLd = {

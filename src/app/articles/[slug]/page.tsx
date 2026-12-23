@@ -3,13 +3,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Phone } from "lucide-react";
 import { FaqItem, siteConfig } from "@/config/site.config";
-import { prisma } from "@/lib/prisma";
+import {
+  getPublishedArticleBySlug,
+  getPublishedArticles,
+} from "@/lib/static-articles";
 import { buildArticleJsonLd } from "@/lib/jsonld";
 import { MarkdownRenderer } from "@/lib/markdown";
 import { EditorialHeader } from "@/themes/editorial/Header";
 import { EditorialFooter } from "@/themes/editorial/Footer";
 
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  return getPublishedArticles().map((article) => ({ slug: article.slug }));
+}
 
 function parseFaqs(faqsJson: string): FaqItem[] {
   try {
@@ -35,7 +40,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const article = await prisma.article.findUnique({ where: { slug } });
+  const article = getPublishedArticleBySlug(slug);
   if (!article || article.status !== "PUBLISHED") {
     return { title: "文章不存在" };
   }
@@ -55,18 +60,15 @@ export default async function ArticleDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const article = await prisma.article.findUnique({ where: { slug } });
+  const article = getPublishedArticleBySlug(slug);
   if (!article || article.status !== "PUBLISHED") notFound();
 
   const faqs = parseFaqs(article.faqsJson);
   const topic = siteConfig.topics.find((t) => t.slug === article.topicSlug);
 
-  const related = await prisma.article.findMany({
-    where: { status: "PUBLISHED", id: { not: article.id } },
-    orderBy: { publishedAt: "desc" },
-    take: 3,
-    select: { id: true, title: true, slug: true, summary: true, publishedAt: true },
-  });
+  const related = getPublishedArticles()
+    .filter((a) => a.id !== article.id)
+    .slice(0, 3);
 
   const articleJsonLd = buildArticleJsonLd({
     title: article.title,

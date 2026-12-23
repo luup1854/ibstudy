@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site.config";
 
+export const dynamic = "force-static";
+
 export default function robots(): MetadataRoute.Robots {
   const baseUrl = siteConfig.site.url.replace(/\/$/, "");
   const allowedPaths = ["/", "/_next/static/", "/llms.txt", "/llms-full.txt"];

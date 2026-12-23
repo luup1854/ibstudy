@@ -1,16 +1,12 @@
 import { NextResponse } from "next/server";
 import { siteConfig } from "@/config/site.config";
-import { prisma } from "@/lib/prisma";
+import { getPublishedArticles } from "@/lib/static-articles";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 export async function GET() {
   const baseUrl = siteConfig.site.url.replace(/\/$/, "");
-  const articles = await prisma.article.findMany({
-    where: { status: "PUBLISHED" },
-    orderBy: { publishedAt: "desc" },
-    take: 30,
-  });
+  const articles = getPublishedArticles().slice(0, 30);
 
   const lines: string[] = [
     `# ${siteConfig.brand.shortName} · ${siteConfig.site.shortTitle}（完整知识索引）`,

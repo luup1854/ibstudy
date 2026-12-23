@@ -1,9 +1,0 @@
-.admin-list-columns {
-  grid-template-columns: minmax(0, 1fr) 5.5rem 6.5rem 11.5rem;
-  column-gap: 1rem;
-}
-
-.admin-workspace :is(a, button, input, textarea, select):focus-visible {
-  outline: 3px solid #6994c1;
-  outline-offset: 2px;
-}

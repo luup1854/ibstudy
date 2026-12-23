@@ -3,11 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookOpen } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
-import { prisma } from "@/lib/prisma";
+import { getPublishedArticlesByTopic } from "@/lib/static-articles";
 import { EditorialHeader } from "@/themes/editorial/Header";
 import { EditorialFooter } from "@/themes/editorial/Footer";
 
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  return siteConfig.topics.map((t) => ({ slug: t.slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -32,10 +34,7 @@ export default async function TopicArticlesPage({
   const topic = siteConfig.topics.find((t) => t.slug === slug);
   if (!topic) notFound();
 
-  const articles = await prisma.article.findMany({
-    where: { status: "PUBLISHED", topicSlug: slug },
-    orderBy: { publishedAt: "desc" },
-  });
+  const articles = getPublishedArticlesByTopic(slug);
 
   return (
     <>
