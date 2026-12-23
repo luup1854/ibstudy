@@ -436,7 +436,7 @@ export function EditorialHomePage({
                   <div className="font-bold text-[#0F2744]">
                     {row.dimension}
                   </div>
-                  <div className="flex items-start gap-2.5 text-[14.5px] text-[#646464]">
+                  <div className="flex items-start gap-2.5 rounded-lg bg-[#FAF8F4] p-3 text-[14.5px] text-[#646464]">
                     <XCircle
                       strokeWidth={2.2}
                       className="h-6 w-6 text-rose-600 fill-rose-50 shrink-0 mt-0.5"
