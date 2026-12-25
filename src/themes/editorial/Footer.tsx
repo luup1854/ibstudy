@@ -100,6 +100,35 @@ export function EditorialFooter({ compact = false }: { compact?: boolean }) {
                 </Link>
               </div>
             </div>
+
+            <div className="flex items-start justify-start md:col-span-12 lg:col-span-3 lg:justify-end">
+              <div className="rounded-2xl bg-white p-3 text-center text-[#102744] shadow-[0_10px_30px_-16px_rgba(0,0,0,0.6)]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/customer-wechat.jpg"
+                  alt="瀚海国际教育客服微信二维码"
+                  loading="lazy"
+                  className="h-32 w-32 rounded-lg object-cover"
+                />
+                <p className="mt-2 text-xs font-semibold">添加客服微信</p>
+                <p className="mt-0.5 text-[11px] text-[#53647a]">咨询 IB 课程与校区</p>
+              </div>
+            </div>
+          </div>
+        )}
+        {compact && (
+          <div className="mb-6 flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.06] p-3 sm:w-fit">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/customer-wechat.jpg"
+              alt="瀚海国际教育客服微信二维码"
+              loading="lazy"
+              className="h-20 w-20 rounded-lg bg-white object-cover p-1"
+            />
+            <div>
+              <p className="text-sm font-semibold text-white">添加客服微信</p>
+              <p className="mt-1 text-xs text-[#FAF8F4]/65">咨询 IB 课程与校区</p>
+            </div>
           </div>
         )}
         {/* 底部统一归属与主站回链 */}
