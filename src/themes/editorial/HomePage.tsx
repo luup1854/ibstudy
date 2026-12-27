@@ -622,6 +622,15 @@ export function EditorialHomePage({
                   {siteConfig.brand.phone}
                 </a>
               </div>
+              <div className="mt-5 flex w-full max-w-sm items-center justify-start">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/customer-wechat.jpg"
+                  alt="瀚海国际教育客服微信二维码"
+                  loading="lazy"
+                  className="h-36 w-36 rounded-2xl bg-white object-cover p-2 shadow-[0_8px_24px_-14px_rgba(15,39,68,0.4)] sm:h-40 sm:w-40"
+                />
+              </div>
             </div>
 
             <div className="lg:col-span-8">
